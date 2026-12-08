@@ -18,5 +18,19 @@ except Exception as e:
 
 WEB_DIRECTORY = "./web"
 
+#from .int8_node import INT8_NODE_CLASS_MAPPINGS, INT8_NODE_DISPLAY_NAME_MAPPINGS
+#NODE_CLASS_MAPPINGS.update(INT8_NODE_CLASS_MAPPINGS)
+#NODE_DISPLAY_NAME_MAPPINGS.update(INT8_NODE_DISPLAY_NAME_MAPPINGS)
+
+try:
+    from .int8_node import (
+        NODE_CLASS_MAPPINGS as INT8_CLASS_MAPPINGS,
+        NODE_DISPLAY_NAME_MAPPINGS as INT8_DISPLAY_MAPPINGS,
+    )
+    NODE_CLASS_MAPPINGS.update(INT8_CLASS_MAPPINGS)
+    NODE_DISPLAY_NAME_MAPPINGS.update(INT8_DISPLAY_MAPPINGS)
+except Exception as e:
+    print(f"[ComfyUI-Kimodo-Enhanced] Failed to load int8_node: {e}", flush=True)
+
 __all__ = ["NODE_CLASS_MAPPINGS", "NODE_DISPLAY_NAME_MAPPINGS", "WEB_DIRECTORY"]
 __version__ = "0.1.0"
